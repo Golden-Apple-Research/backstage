@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: packages/backend/Dockerfile
+    image: backstage-backend:local
+    # The internal Keycloak zone is IPv6-only. The default nested Docker
+    # bridge is IPv4-only, so this local dev container shares the microVM's
+    # network namespace and listens directly on its port 7007.
+    network_mode: host
+    environment:
+      BACKSTAGE_SQLITE_DIRECTORY: /var/lib/backstage/data
+      BACKSTAGE_APP_BASE_URL: ${BACKSTAGE_APP_BASE_URL:-http://localhost:3000}
+      BACKSTAGE_BACKEND_BASE_URL: ${BACKSTAGE_BACKEND_BASE_URL:-http://localhost:7007}
+      BACKSTAGE_CORS_ORIGIN: ${BACKSTAGE_CORS_ORIGIN:-http://localhost:3000}
+      BACKSTAGE_OIDC_METADATA_URL: ${BACKSTAGE_OIDC_METADATA_URL:-https://auth.intra.0x84.ch/realms/0x84-ch/.well-known/openid-configuration}
+      BACKSTAGE_OIDC_CLIENT_ID: ${BACKSTAGE_OIDC_CLIENT_ID:-backstage}
+      BACKSTAGE_OIDC_CLIENT_SECRET: ${BACKSTAGE_OIDC_CLIENT_SECRET:?Set BACKSTAGE_OIDC_CLIENT_SECRET in portal/.env}
+      BACKSTAGE_AUTH_SESSION_SECRET: ${BACKSTAGE_AUTH_SESSION_SECRET:?Set BACKSTAGE_AUTH_SESSION_SECRET in portal/.env}
+    volumes:
+      - backstage-data:/var/lib/backstage/data
+    restart: unless-stopped
+
+volumes:
+  backstage-data:

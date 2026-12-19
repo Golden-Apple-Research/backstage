@@ -1,0 +1,6 @@
+.cache/
+.devenv/
+.devenv.flake.nix
+.direnv/
+.env
+*.local

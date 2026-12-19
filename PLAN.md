@@ -1,0 +1,3 @@
+# DEVENV
+
+Bau in einer [microsandbox](https://docs.microsandbox.dev/getting-started/introduction) mit dem [devenv-container](https://devenv.sh/integrations/devenv-container) ein devenv fuer [backstage](https://backstage.io/docs/landing-page/doc-landing-page) auf. Das Frontend soll mit [viteplus](https://viteplus.dev/config/) und [vinext](https://vinext.dev/docs/deploying/cloudflare) eingerichtet werden, damit es sich auf [cloudflare worker](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/) deployen laesst. Das Backend soll in einem [Container](https://docs.microsandbox.dev/how-to/docker/docker-in-sandbox) laufen und [turso](https://docs.turso.tech/introduction) als Datenbank verwenden.
