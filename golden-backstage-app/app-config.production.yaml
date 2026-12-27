@@ -14,6 +14,10 @@ backend:
 
   # Neon/Postgres connection variables supplied by the Vercel integration.
   database:
+    # Vercel may start several containers concurrently against an already
+    # migrated schema. Apply future schema migrations in a controlled one-off
+    # run instead of racing Knex migration locks on every cold start.
+    skipMigrations: true
     client: pg
     connection:
       host: ${BACKSTAGE_POSTGRES_HOST}
