@@ -14,10 +14,9 @@ backend:
 
   # Neon/Postgres connection variables supplied by the Vercel integration.
   database:
-    # Vercel may start several containers concurrently against an already
-    # migrated schema. Apply future schema migrations in a controlled one-off
-    # run instead of racing Knex migration locks on every cold start.
-    skipMigrations: true
+    # Vercel may start several containers concurrently. Enable startup
+    # migrations only for a deliberate one-off migration deployment.
+    skipMigrations: ${BACKSTAGE_SKIP_STARTUP_MIGRATIONS:-true}
     client: pg
     connection:
       host: ${BACKSTAGE_POSTGRES_HOST}
@@ -33,6 +32,8 @@ auth:
   providers:
     oidc:
       production:
+        # Public DNS is required because Vercel cannot resolve the internal zone.
+        metadataUrl: ${BACKSTAGE_OIDC_METADATA_URL:-https://auth.0x84.ch/realms/0x84-ch/.well-known/openid-configuration}
         callbackUrl: ${BACKSTAGE_OIDC_CALLBACK_URL:-https://backstage-0x84-ch.vercel.app/api/auth/oidc/handler/frame}
 
 catalog:
