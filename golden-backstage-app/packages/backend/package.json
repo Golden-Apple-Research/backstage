@@ -21,7 +21,7 @@
     "@backstage/plugin-app-backend": "^0.5.21",
     "@backstage/plugin-auth-backend": "^0.32.0",
     "@backstage/plugin-auth-backend-module-github-provider": "^0.5.10",
-    "@backstage/plugin-auth-backend-module-guest-provider": "^0.2.26",
+    "@backstage/plugin-auth-backend-module-oidc-provider": "^0.4.24",
     "@backstage/plugin-auth-node": "^0.8.0",
     "@backstage/plugin-catalog-backend": "^4.1.0",
     "@backstage/plugin-catalog-backend-module-logs": "^0.1.29",

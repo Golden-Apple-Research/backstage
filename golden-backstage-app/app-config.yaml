@@ -160,10 +160,26 @@ techdocs:
     type: 'local' # Alternatives - 'googleGcs' or 'awsS3'. Read documentation for using alternatives.
 
 auth:
+  # Select the provider configuration registered for the production backend.
+  environment: production
+  # Cookie-backed OIDC login flow; distinct from the Keycloak client secret.
+  session:
+    secret: ${BACKSTAGE_AUTH_SESSION_SECRET}
   # see https://backstage.io/docs/auth/ to learn about auth providers
   providers:
-    # See https://backstage.io/docs/auth/guest/provider
-    guest: {}
+    oidc:
+      production:
+        metadataUrl: ${BACKSTAGE_OIDC_METADATA_URL:-https://auth.intra.0x84.ch/realms/0x84-ch/.well-known/openid-configuration}
+        clientId: ${BACKSTAGE_OIDC_CLIENT_ID:-backstage}
+        clientSecret: ${BACKSTAGE_OIDC_CLIENT_SECRET}
+        callbackUrl: ${BACKSTAGE_OIDC_CALLBACK_URL:-http://localhost:7007/api/auth/oidc/handler/frame}
+        # Default is "none", which also suppresses the interactive login popup.
+        prompt: auto
+        signIn:
+          resolvers:
+            # Allow internal realm users before matching catalog users exist.
+            - resolver: emailLocalPartMatchingUserEntityName
+              dangerouslyAllowSignInWithoutUserInCatalog: true
   # see https://backstage.io/docs/ai/mcp-actions#client-id-metadata-documents
   # to learn more about client id metadata documents
   clientIdMetadataDocuments:

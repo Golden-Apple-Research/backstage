@@ -27,7 +27,9 @@ backend:
 
 auth:
   providers:
-    guest: {}
+    oidc:
+      production:
+        callbackUrl: ${BACKSTAGE_OIDC_CALLBACK_URL:-https://backstage-0x84-ch.vercel.app/api/auth/oidc/handler/frame}
 
 catalog:
   # Overrides the default list locations from app-config.yaml as these contain example data.
