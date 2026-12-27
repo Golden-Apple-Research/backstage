@@ -1,8 +1,15 @@
+# Shared by the local host build and the self-contained Dockerfile.vercel build.
 .git
+.env
+.env.*
+!.env.example
 .yarn/cache
 .yarn/install-state.gz
+dist-types
 node_modules
-packages/*/src
 packages/*/node_modules
-plugins
+plugins/*/node_modules
 *.local.yaml
+
+# Host-built packages/*/dist artifacts remain available to the local Dockerfile.
+# Dockerfile.vercel removes them before running its own clean build.

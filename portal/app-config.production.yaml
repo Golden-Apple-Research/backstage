@@ -12,9 +12,10 @@ backend:
   baseUrl: ${BACKSTAGE_BACKEND_BASE_URL:-http://localhost:7007}
   cors:
     origin: ${BACKSTAGE_CORS_ORIGIN:-http://localhost:3000}
-  # The listener can also be expressed as a single <host>:<port> string. In this case we bind to
-  # all interfaces, the most permissive setting. The right value depends on your specific deployment.
-  listen: ':7007'
+  # Vercel supplies PORT; port 7007 remains the default for local container runs.
+  listen:
+    host: 0.0.0.0
+    port: ${PORT:-7007}
 
   # Initial development setup. Replace with PostgreSQL or another supported
   # production database before scaling the backend beyond a single instance.
